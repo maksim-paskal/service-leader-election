@@ -2,6 +2,7 @@ KUBECONFIG=$(HOME)/.kube/dev
 image=paskalmaksim/service-leader-election
 tag:=$(shell git rev-parse --short HEAD)
 platform=linux/amd64
+extra_tags=
 
 test:
 	./scripts/validate-license.sh
@@ -17,13 +18,14 @@ build:
 	go run github.com/goreleaser/goreleaser/v2@latest build --clean --snapshot --skip=validate
 	mv dist/service-leader-election_linux_amd64_v1/service-leader-election ./service-leader-election-amd64
 	mv dist/service-leader-election_linux_arm64_v8.0/service-leader-election ./service-leader-election-arm64
-	docker buildx build --platform $(platform) --pull --push . -t $(image):$(tag)
+	docker buildx build --platform $(platform) --pull --push . -t $(image):$(tag) $(extra_tags)
 
 run:
 	go run -race ./cmd/main.go -kubeconfig=$(KUBECONFIG)
 
 docker-publish:
-	make build platform=linux/amd64,linux/arm64
+	make build platform=linux/amd64,linux/arm64 extra_tags="-t $(image):latest"
+
 deploy:
 	kubectl -n service-leader-election scale deploy service-leader-election --replicas=0 || true
 	helm upgrade service-leader-election ./chart \
