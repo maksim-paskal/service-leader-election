@@ -135,6 +135,7 @@ func runLeaderElection(ctx context.Context) {
 		Callbacks: leaderelection.LeaderCallbacks{
 			OnStartedLeading: func(ctx context.Context) {
 				log.Info("I am the leader")
+
 				if err := api.PatchService(ctx); err != nil {
 					log.WithError(err).Fatal("failed to patch service")
 				}
