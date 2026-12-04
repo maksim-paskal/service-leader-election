@@ -1,15 +1,41 @@
-run:
-  timeout: 5m
+version: "2"
+linters:
+  default: all
+  disable:
+    - depguard
+    - exhaustruct
+    - exhaustruct_v5
+    - gochecknoglobals
+    - godoclint
+    - gomodguard
+    - noinlineerr
+    - varnamelen
+    - wsl
+  settings:
+    misspell:
+      locale: US
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
 issues:
   fix: true
-linters:
-  enable-all: true
-  disable:
-  - exhaustivestruct
-  - gochecknoglobals
-  - exhaustruct
-  - varnamelen
-linters-settings:
-  misspell:
-    locale: US
-    ignore-words: []
+formatters:
+  enable:
+    - gci
+    - gofmt
+    - gofumpt
+    - goimports
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

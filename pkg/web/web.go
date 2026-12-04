@@ -38,7 +38,7 @@ func StartServer(ctx context.Context) {
 		ReadHeaderTimeout: httpReadHeaderTimeout,
 	}
 
-	go func() {
+	go func() { //nolint:gosec // ctx is already canceled, shutdown needs a fresh context
 		<-ctx.Done()
 
 		ctx, cancel := context.WithTimeout(context.Background(), *config.GracefullShutdownTimeout)
