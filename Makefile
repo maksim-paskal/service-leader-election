@@ -1,6 +1,6 @@
 KUBECONFIG=$(HOME)/.kube/dev
 image=paskalmaksim/service-leader-election
-tag=dev
+tag:=$(shell git rev-parse --short HEAD)
 platform=linux/amd64
 
 test:
